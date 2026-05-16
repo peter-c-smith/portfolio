@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peter Smith — Senior BI &amp; Data Analytics</title>
+<title>Peter Smith — Senior BI & Data Analytics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -54,6 +54,7 @@ body {
   font-weight: 300;
 }
 
+/* ── NAV ── */
 nav {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -68,13 +69,31 @@ nav {
   transition: border-color 0.3s;
 }
 nav.scrolled { border-color: var(--rule); }
-.nav-logo { font-family: var(--mono); font-size: 13px; color: var(--text-soft); letter-spacing: 0.04em; }
+.nav-logo { font-family: var(--mono); font-size: 13px; color: var(--text-soft); letter-spacing: 0.04em; text-decoration: none; }
 .nav-links { display: flex; gap: 2.5rem; list-style: none; }
 .nav-links a { font-size: 13px; color: var(--text-mute); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
-.nav-links a:hover { color: var(--text); }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
 
+/* ── SHARED SECTION ── */
 section { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
 
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::after { content: ''; display: block; height: 1px; width: 60px; background: var(--rule); }
+.section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
+.section-title em { font-style: italic; color: var(--accent); }
+.section-intro { font-size: 1.05rem; color: var(--text-soft); max-width: 520px; margin-bottom: 3.5rem; font-weight: 300; }
+
+/* ── HERO ── */
 #hero {
   min-height: 100vh;
   display: flex;
@@ -116,6 +135,9 @@ section { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
   font-weight: 500;
   letter-spacing: 0.04em;
   transition: opacity 0.2s, transform 0.15s;
+  border: none;
+  cursor: pointer;
+  font-family: var(--sans);
 }
 .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
 .btn-outline {
@@ -154,22 +176,8 @@ section { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
 .stat-num { font-family: var(--serif); font-size: 2rem; color: var(--text); line-height: 1; }
 .stat-label { font-family: var(--mono); font-size: 11px; color: var(--text-mute); letter-spacing: 0.08em; text-transform: uppercase; }
 
-.section-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--text-mute);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.section-label::after { content: ''; display: block; height: 1px; width: 60px; background: var(--rule); }
-.section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
-.section-intro { font-size: 1.05rem; color: var(--text-soft); max-width: 520px; margin-bottom: 3.5rem; font-weight: 300; }
-
-#about { background: var(--bg-warm); max-width: 100%; }
+/* ── ABOUT ── */
+#about { background: var(--bg-warm); max-width: 100%; padding: 0; }
 #about .inner { max-width: 1100px; margin: 0 auto; padding: 7rem 3rem; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .about-text p { color: var(--text-soft); font-size: 1.05rem; font-weight: 300; margin-bottom: 1.25rem; }
@@ -180,35 +188,162 @@ section { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
 .tag { background: var(--bg-chip); color: var(--text-soft); font-size: 12px; padding: 0.35rem 0.75rem; border-radius: 2px; font-weight: 400; border: 1px solid var(--rule); }
 .tag.accent { background: var(--accent-bg); color: var(--accent-txt); border-color: var(--accent-bg); }
 
+/* ── SKILLS ── */
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 .skill-card { background: var(--bg); padding: 2rem 1.75rem; }
 .skill-icon { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 1rem; display: block; }
 .skill-name { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
 .skill-desc { font-size: 13.5px; color: var(--text-mute); line-height: 1.6; font-weight: 300; }
 
-#projects { background: var(--bg-warm); max-width: 100%; }
-#projects .inner { max-width: 1100px; margin: 0 auto; padding: 7rem 3rem; }
-.project-item {
+/* ── EXPERIENCE ── */
+#experience { background: var(--bg-warm); max-width: 100%; padding: 0; }
+#experience .inner { max-width: 1100px; margin: 0 auto; padding: 7rem 3rem; }
+
+.exp-item {
   display: grid;
-  grid-template-columns: 80px 1fr auto;
-  gap: 2rem;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--rule);
   align-items: start;
-  text-decoration: none;
-  color: inherit;
-  transition: opacity 0.2s;
 }
-.project-item:first-child { border-top: 1px solid var(--rule); }
-.project-item:hover { opacity: 0.72; }
-.project-num { font-family: var(--serif); font-size: 2rem; color: var(--rule); line-height: 1; padding-top: 0.2rem; transition: color 0.2s; }
-.project-item:hover .project-num { color: var(--accent); }
-.project-title { font-family: var(--serif); font-size: 1.4rem; color: var(--text); margin-bottom: 0.4rem; line-height: 1.3; }
-.project-desc { font-size: 14px; color: var(--text-mute); font-weight: 300; margin-bottom: 0.75rem; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.project-tag { font-family: var(--mono); font-size: 11px; color: var(--text-mute); background: var(--bg-chip); padding: 0.2rem 0.55rem; border-radius: 2px; letter-spacing: 0.04em; }
-.project-arrow { font-size: 1.25rem; color: var(--text-mute); padding-top: 0.3rem; }
+.exp-item:first-child { border-top: 1px solid var(--rule); }
 
+.exp-meta { padding-top: 0.15rem; }
+.exp-company {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.exp-dates {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+.exp-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  background: var(--bg-chip);
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+}
+.exp-badge.founder { background: var(--accent-bg); color: var(--accent-txt); border-color: var(--accent-bg); }
+
+.exp-role { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.6rem; }
+.exp-desc { font-size: 14px; color: var(--text-mute); line-height: 1.75; font-weight: 300; margin-bottom: 1rem; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.exp-tag { font-family: var(--mono); font-size: 11px; color: var(--text-mute); background: var(--bg-chip); padding: 0.2rem 0.55rem; border-radius: 2px; letter-spacing: 0.04em; border: 1px solid var(--rule); }
+
+/* ── PORTFOLIO ── */
+#portfolio { padding: 0; max-width: 100%; }
+#portfolio .inner { max-width: 1100px; margin: 0 auto; padding: 7rem 3rem; }
+
+/* Featured project */
+.portfolio-featured {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.portfolio-featured:hover { border-color: var(--accent); }
+.portfolio-featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent);
+  border-radius: 4px 0 0 4px;
+}
+
+.pf-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.pf-label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.pf-title { font-family: var(--serif); font-size: 1.65rem; color: var(--text); line-height: 1.2; margin-bottom: 0.25rem; }
+.pf-subtitle { font-size: 13.5px; color: var(--text-mute); font-weight: 300; }
+.pf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #16a34a;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .pf-status { color: #4ade80; background: rgba(74, 222, 128, 0.08); border-color: rgba(74, 222, 128, 0.2); }
+}
+.pf-status::before { content: ''; width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+
+.pf-desc { font-size: 14.5px; color: var(--text-soft); line-height: 1.8; font-weight: 300; margin-bottom: 1.75rem; }
+.pf-desc strong { font-weight: 500; color: var(--text); }
+
+/* Findings grid */
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-bottom: 1.75rem;
+}
+.finding {
+  background: var(--bg-warm);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+.finding-stat {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.finding-label {
+  font-size: 12px;
+  color: var(--text-mute);
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+.pf-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+.pf-tool { font-family: var(--mono); font-size: 11px; color: var(--text-mute); background: var(--bg-chip); padding: 0.2rem 0.55rem; border-radius: 2px; letter-spacing: 0.04em; border: 1px solid var(--rule); }
+.pf-tool.active { background: var(--accent-bg); color: var(--accent-txt); border-color: var(--accent-bg); }
+
+.pf-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+/* Secondary project cards */
+.portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.project-card {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2rem;
+  transition: border-color 0.2s;
+}
+.project-card:hover { border-color: var(--text-mute); }
+.pc-label { font-family: var(--mono); font-size: 11px; color: var(--text-mute); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.pc-title { font-family: var(--serif); font-size: 1.25rem; color: var(--text); line-height: 1.25; margin-bottom: 0.75rem; }
+.pc-desc { font-size: 13.5px; color: var(--text-mute); line-height: 1.7; font-weight: 300; margin-bottom: 1.25rem; }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pc-tag { font-family: var(--mono); font-size: 11px; color: var(--text-mute); background: var(--bg-chip); padding: 0.2rem 0.55rem; border-radius: 2px; letter-spacing: 0.04em; border: 1px solid var(--rule); }
+
+/* ── CONTACT ── */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .contact-tagline { font-size: 1.05rem; color: var(--text-soft); font-weight: 300; margin-bottom: 2.5rem; }
 .contact-link-row {
@@ -225,108 +360,75 @@ section { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
 .contact-link-row:first-of-type { border-top: 1px solid var(--rule); }
 .contact-link-row:hover { color: var(--accent); }
 .contact-link-label { font-family: var(--mono); font-size: 11px; color: var(--text-mute); letter-spacing: 0.1em; text-transform: uppercase; min-width: 80px; }
-.contact-form { display: flex; flex-direction: column; gap: 1rem; }
-.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-.form-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-mute); text-transform: uppercase; }
-.form-input {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--rule);
-  padding: 0.6rem 0;
-  font-family: var(--sans);
-  font-size: 15px;
-  color: var(--text);
-  font-weight: 300;
-  outline: none;
-  transition: border-color 0.2s;
-  width: 100%;
-}
-.form-input:focus { border-color: var(--accent); }
-.form-input::placeholder { color: var(--text-mute); }
-textarea.form-input { resize: vertical; min-height: 100px; }
-.form-submit {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 0.9rem 2rem;
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  border-radius: 3px;
-  margin-top: 0.5rem;
-  align-self: flex-start;
-  transition: opacity 0.2s;
-}
-.form-submit:hover { opacity: 0.85; }
 
+/* ── FOOTER ── */
 footer {
   border-top: 1px solid var(--rule);
   padding: 2rem 3rem;
-  max-width: 1100px;
-  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 .footer-copy { font-family: var(--mono); font-size: 12px; color: var(--text-mute); letter-spacing: 0.04em; }
-.footer-note { font-family: var(--mono); font-size: 12px; color: var(--text-mute); }
+.footer-tools { display: flex; gap: 1.5rem; }
+.footer-tool { font-family: var(--mono); font-size: 11px; color: var(--text-mute); opacity: 0.5; letter-spacing: 0.04em; }
 
-.fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.fade-in.visible { opacity: 1; transform: translateY(0); }
-
+/* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   nav { padding: 1rem 1.5rem; }
-  .nav-links { gap: 1.5rem; }
-  section { padding: 5rem 1.5rem; }
-  #about .inner, #projects .inner { padding: 5rem 1.5rem; }
-  .hero-name { font-size: 2.75rem; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .skills-grid { grid-template-columns: 1fr 1fr; }
-  .project-item { grid-template-columns: 50px 1fr; }
-  .project-arrow { display: none; }
-  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-}
-@media (max-width: 480px) {
+  .nav-links { gap: 1.25rem; }
+  section, #about .inner, #experience .inner, #portfolio .inner { padding: 5rem 1.5rem; }
+  #hero { padding: 6rem 1.5rem 3rem; }
+  .hero-scroll { display: none; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .skills-grid { grid-template-columns: 1fr; }
-  nav { padding: 1rem; }
-  .nav-links { gap: 1rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .findings-grid { grid-template-columns: repeat(2, 1fr); }
+  .findings-grid .finding:last-child { grid-column: 1 / -1; }
+  footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
 }
 </style>
 </head>
 <body>
 
-<nav id="navbar">
-  <span class="nav-logo">peter smith · bi &amp; analytics</span>
+<!-- ════════════════════════════ NAV ════════════════════════════ -->
+<nav id="site-nav">
+  <a href="#hero" class="nav-logo">peter smith · bi & analytics</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Work</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
+<!-- ════════════════════════════ HERO ════════════════════════════ -->
 <section id="hero">
-  <div class="hero-eyebrow">Senior Data &amp; Business Intelligence Professional</div>
+  <div class="hero-eyebrow">Senior BI &amp; Data Analytics · Jeffersonville, Indiana</div>
   <h1 class="hero-name">20+ years turning<br>data into <em>decisions.</em></h1>
   <p class="hero-sub">I design and deliver BI solutions that scale — from terabyte data marts and ETL pipelines to Power BI dashboards and self-service analytics that drive measurable outcomes.</p>
   <div class="hero-cta">
-    <a href="#projects" class="btn-primary">See my work</a>
+    <a href="#portfolio" class="btn-primary">See my work</a>
     <a href="#contact" class="btn-outline">Get in touch</a>
   </div>
-  <div class="hero-stats fade-in">
+  <div class="hero-stats">
     <div class="stat-item">
       <span class="stat-num">20+</span>
       <span class="stat-label">Years Experience</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">Power BI</span>
+      <span class="stat-num">PBI</span>
       <span class="stat-label">Certified Analyst</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">SQL Server</span>
-      <span class="stat-label">2000 → 2022</span>
+      <span class="stat-num">2000→Present</span>
+      <span class="stat-label">SQL Server</span>
     </div>
     <div class="stat-item">
       <span class="stat-num">Azure</span>
@@ -336,252 +438,382 @@ footer {
   <div class="hero-scroll">Scroll</div>
 </section>
 
-<section id="about">
+<!-- ════════════════════════════ ABOUT ════════════════════════════ -->
+<div id="about">
   <div class="inner">
+    <div class="section-label">Background</div>
     <div class="about-grid">
       <div class="about-text">
-        <div class="section-label fade-in">About</div>
-        <h2 class="section-title fade-in">Analytics built on<br>integrity &amp; craft.</h2>
-        <p class="fade-in">I'm a Senior Data &amp; BI professional based in <strong>Jeffersonville, Indiana</strong>, with 20+ years of experience delivering enterprise-scale analytics solutions. Through my firm <strong>Asadris / Symphonic Software</strong>, I architect complete data layers — SQL Server, SSIS, Azure Data Factory, Power BI — for clients across healthcare, financial services, scientific research, and nonprofit sectors.</p>
-        <p class="fade-in">My background spans the full BI stack: terabyte-scale data marts at Wells Fargo, enterprise reporting architecture at Eurofins Scientific, Azure-hosted SaaS platforms, and KPI systems with direct compliance implications. I've served as DBA, ETL architect, .NET developer, and lead BI analyst — I understand how every layer fits together.</p>
-        <p class="fade-in">I hold the <strong>Microsoft Certified Power BI Data Analyst Associate</strong> credential, Azure Data Fundamentals, and the Google Data Analytics Professional Certificate. Available for freelance and contract engagements.</p>
+        <h2 class="section-title">Analytics built on<br><em>integrity &amp; craft.</em></h2>
+        <p>I'm a Senior Data &amp; BI professional based in <strong>Jeffersonville, Indiana</strong>, with 20+ years of experience delivering enterprise-scale analytics solutions across healthcare, financial services, scientific research, and nonprofit sectors.</p>
+        <p>My background spans the full BI stack: terabyte-scale data marts at <strong>Wells Fargo</strong>, enterprise reporting architecture at <strong>Eurofins Scientific</strong>, Azure-hosted SaaS platforms, and KPI systems with direct compliance implications. I've served as DBA, ETL architect, and lead BI analyst — I understand how every layer fits together.</p>
+        <p><strong>Excel</strong> sits at the center of more BI work than most people admit. I've used it in some capacity on the vast majority of my projects — data profiling, Power Query pipelines, executive dashboards, Six Sigma reporting, and as a source or destination in ETL workflows. I know when Excel is the right tool and how to make it work hard.</p>
+        <p>Available for <strong>freelance, contract, and full-time engagements</strong>. I work across tools — Excel, Power BI, SQL Server, R, and Python — so I adapt to whatever environment fits your needs.</p>
       </div>
-      <div class="about-sidebar fade-in">
-        <div class="about-tag-group">
-          <div class="about-tag-label">Core tools</div>
-          <div class="tag-row">
-            <span class="tag accent">SQL Server</span>
-            <span class="tag accent">Power BI</span>
-            <span class="tag accent">SSIS</span>
-            <span class="tag accent">Azure</span>
-            <span class="tag accent">SSRS</span>
-            <span class="tag accent">T-SQL</span>
-          </div>
-        </div>
-        <div class="about-tag-group">
-          <div class="about-tag-label">Specialties</div>
-          <div class="tag-row">
-            <span class="tag">Data Warehouse Design</span>
-            <span class="tag">ETL Architecture</span>
-            <span class="tag">KPI Reporting</span>
-            <span class="tag">Dashboard Design</span>
-            <span class="tag">Compliance BI</span>
-          </div>
-        </div>
-        <div class="about-tag-group">
-          <div class="about-tag-label">Also experienced in</div>
-          <div class="tag-row">
-            <span class="tag">Tableau</span>
-            <span class="tag">C# / .NET</span>
-            <span class="tag">Python</span>
-            <span class="tag">R</span>
-            <span class="tag">Crystal Reports</span>
-            <span class="tag">PostgreSQL</span>
-          </div>
-        </div>
+      <div>
         <div class="about-tag-group">
           <div class="about-tag-label">Certifications</div>
           <div class="tag-row">
-            <span class="tag">Power BI Data Analyst Associate</span>
-            <span class="tag">Azure Data Fundamentals</span>
-            <span class="tag">Google Data Analytics</span>
-            <span class="tag">MCP: SQL Server</span>
+            <span class="tag accent">Power BI Data Analyst Associate</span>
+            <span class="tag accent">Azure Data Fundamentals</span>
+            <span class="tag accent">MCP: SQL Server</span>
+            <span class="tag accent">Google Data Analytics</span>
+          </div>
+        </div>
+        <div class="about-tag-group">
+          <div class="about-tag-label">Core Tools</div>
+          <div class="tag-row">
+            <span class="tag">Excel</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">SSIS</span>
+            <span class="tag">Azure</span>
+            <span class="tag">SSRS</span>
+            <span class="tag">T-SQL</span>
+          </div>
+        </div>
+        <div class="about-tag-group">
+          <div class="about-tag-label">Also Experienced In</div>
+          <div class="tag-row">
+            <span class="tag">R</span>
+            <span class="tag">Python</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">C# / .NET</span>
+            <span class="tag">Crystal Reports</span>
+            <span class="tag">DuckDB</span>
+            <span class="tag">PostgreSQL</span>
           </div>
         </div>
       </div>
     </div>
   </div>
-</section>
+</div>
 
+<!-- ════════════════════════════ SKILLS ════════════════════════════ -->
 <section id="skills">
-  <div class="section-label fade-in">Skills &amp; Tools</div>
-  <h2 class="section-title fade-in">Full-stack analytics,<br>end to end.</h2>
-  <p class="section-intro fade-in">From raw schema design to polished executive dashboard — I work across the entire analytics lifecycle.</p>
+  <div class="section-label">Core Capabilities</div>
+  <h2 class="section-title">Full-stack analytics,<br><em>end to end.</em></h2>
+  <p class="section-intro">From raw schema design to polished executive dashboard — I work across the entire analytics lifecycle.</p>
   <div class="skills-grid">
-    <div class="skill-card fade-in">
+    <div class="skill-card">
       <span class="skill-icon">01 / DATABASE</span>
       <div class="skill-name">SQL Server 2000–2022</div>
-      <div class="skill-desc">Full DBA expertise across 20+ years — schema design, stored procedures, query optimization, migrations, backup strategy, and multi-instance administration. Also PostgreSQL, SQL Azure, and Access.</div>
+      <p class="skill-desc">Full DBA expertise across 20+ years — schema design, stored procedures, query optimization, migrations, backup strategy, and multi-instance administration. Also PostgreSQL, SQL Azure, and Access.</p>
     </div>
-    <div class="skill-card fade-in">
+    <div class="skill-card">
       <span class="skill-icon">02 / VISUALIZATION</span>
       <div class="skill-name">Power BI, SSRS &amp; Tableau</div>
-      <div class="skill-desc">Microsoft Certified Power BI Data Analyst. Delivered self-service dashboards, KPI architectures, and executive drill-down reports across enterprise environments. Deep DAX and report server administration.</div>
+      <p class="skill-desc">Microsoft Certified Power BI Data Analyst. Delivered self-service dashboards, KPI architectures, and executive drill-down reports across enterprise environments. Deep DAX and report server administration.</p>
     </div>
-    <div class="skill-card fade-in">
+    <div class="skill-card">
       <span class="skill-icon">03 / ETL &amp; INTEGRATION</span>
       <div class="skill-name">SSIS, ADF &amp; Pipelines</div>
-      <div class="skill-desc">Designed and managed hundreds of ETL packages using SSIS, Azure Data Factory, DTS, and Pentaho. Built pipelines integrating SQL Server, Access, XML, REST APIs, Excel, and legacy FoxPro sources.</div>
+      <p class="skill-desc">Designed and managed hundreds of ETL packages using SSIS, Azure Data Factory, DTS, and Pentaho. Built pipelines integrating SQL Server, Access, XML, REST APIs, Excel, and legacy FoxPro sources.</p>
     </div>
-    <div class="skill-card fade-in">
+    <div class="skill-card">
       <span class="skill-icon">04 / CLOUD</span>
       <div class="skill-name">Microsoft Azure</div>
-      <div class="skill-desc">Azure-certified. Architected and deployed Azure-hosted SaaS applications with SQL Azure, Azure Data Factory, and Azure DevOps. Full SDLC from on-premise development through staged Azure promotion.</div>
+      <p class="skill-desc">Azure-certified. Architected and deployed Azure-hosted SaaS applications with SQL Azure, Azure Data Factory, and Azure DevOps. Full SDLC from on-premise development through staged Azure promotion.</p>
     </div>
-    <div class="skill-card fade-in">
-      <span class="skill-icon">05 / DEVELOPMENT</span>
-      <div class="skill-name">T-SQL, C# &amp; .NET</div>
-      <div class="skill-desc">Full-stack capability — T-SQL, stored procedures, C#, ASP.NET, VB.NET, and XML. Stress-tested terabyte-scale databases to millisecond response times. Advanced Excel including Power Query and Power Pivot.</div>
+    <div class="skill-card">
+      <span class="skill-icon">05 / EXCEL &amp; DEVELOPMENT</span>
+      <div class="skill-name">Excel, T-SQL &amp; C#</div>
+      <p class="skill-desc">Advanced Excel across the full toolset — Power Query, Power Pivot, dynamic dashboards, data profiling, and Six Sigma/Lean reporting. Deep T-SQL and stored procedure expertise, complemented by C# and ASP.NET capability. Excel is involved in some form on the majority of real-world BI engagements.</p>
     </div>
-    <div class="skill-card fade-in">
+    <div class="skill-card">
       <span class="skill-icon">06 / PRACTICE</span>
       <div class="skill-name">Agile, Git &amp; Documentation</div>
-      <div class="skill-desc">Agile/Scrum/Kanban via Azure DevOps and TFS. Six Sigma/Lean reporting, ITIL documentation, and full SDLC management. Experienced formal trainer for T-SQL, SQL Server, and BI tools.</div>
+      <p class="skill-desc">Agile/Scrum/Kanban via Azure DevOps and TFS. Six Sigma/Lean reporting, ITIL documentation, and full SDLC management. Experienced formal trainer for T-SQL, SQL Server, and BI tools.</p>
     </div>
   </div>
 </section>
 
-<section id="projects">
+<!-- ════════════════════════════ PORTFOLIO ════════════════════════════ -->
+<div id="portfolio">
   <div class="inner">
-    <div class="section-label fade-in">Selected Work</div>
-    <h2 class="section-title fade-in">Projects that solve<br>real problems.</h2>
-    <p class="section-intro fade-in">A selection of analytics projects spanning enterprise BI, nonprofit operations, and portfolio case studies.</p>
-    <div class="projects-list">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Projects you can<br><em>explore.</em></h2>
+    <p class="section-intro">Independently built work — case studies, analytics systems, and client-ready services that show how I think and what I deliver.</p>
 
-      <a href="#" class="project-item fade-in">
-        <div class="project-num">01</div>
-        <div class="project-body">
-          <div class="project-title">Asadris / Symphonic Software — SaaS BI Platform</div>
-          <div class="project-desc">As Founder &amp; Full-Stack BI Developer, architected multiple Azure-hosted SaaS applications with complete data layers: SQL Server 2022, SSIS pipelines, Azure Data Factory flows, and Power BI / SSRS / Crystal Reports stacks. Stress-tested to terabyte scale with millisecond response targets.</div>
-          <div class="project-tags">
-            <span class="project-tag">Azure</span>
-            <span class="project-tag">SQL Server 2022</span>
-            <span class="project-tag">SSIS / ADF</span>
-            <span class="project-tag">Power BI</span>
-            <span class="project-tag">SSRS</span>
-          </div>
+    <!-- ── FEATURED: Cyclistic ── -->
+    <div class="portfolio-featured">
+      <div class="pf-header">
+        <div>
+          <div class="pf-label">01 / Featured Case Study</div>
+          <div class="pf-title">Cyclistic Bike-Share Analysis</div>
+          <div class="pf-subtitle">Google Data Analytics Capstone — Multi-Tool Portfolio Showcase</div>
         </div>
-        <div class="project-arrow">↗</div>
-      </a>
+        <span class="pf-status">Power BI Section Complete</span>
+      </div>
 
-      <a href="#" class="project-item fade-in">
-        <div class="project-num">02</div>
-        <div class="project-body">
-          <div class="project-title">Wells Fargo — Enterprise KPI &amp; Compliance BI</div>
-          <div class="project-desc">Led BI development for legal/regulatory KPI reporting tied directly to compliance obligations. Co-led the full rebuild of the Servicing Acquisitions system post-WaMu acquisition. Contributed to a terabyte-scale data mart for Servicing Acquisitions and the S.A.F.E. division. Received two Team Excellence Awards.</div>
-          <div class="project-tags">
-            <span class="project-tag">SQL Server</span>
-            <span class="project-tag">SSIS / DTS</span>
-            <span class="project-tag">Business Objects</span>
-            <span class="project-tag">C#</span>
-            <span class="project-tag">Compliance Reporting</span>
-          </div>
-        </div>
-        <div class="project-arrow">↗</div>
-      </a>
+      <p class="pf-desc">A deep-dive analysis of 12 months of Cyclistic ride data answering a single business question: <strong>How do annual members and casual riders use the bikes differently?</strong> Delivered as a multi-tool showcase — Power BI (complete with 5-page report, 44 DAX measures, dynamic annotations, and a time-frame slicer synced across all pages), SQL Server + SSIS (in progress), R, DuckDB, and Python — with thorough documentation at every step. The five report pages each lead with a key finding rather than a chart title, putting the insight first.</p>
 
-      <a href="#" class="project-item fade-in">
-        <div class="project-num">03</div>
-        <div class="project-body">
-          <div class="project-title">Serenity House Analytics System</div>
-          <div class="project-desc">End-to-end analytics for a nonprofit halfway house — operational and warehouse databases, Power BI dashboards for bed availability and financial reporting, and a synthetic data generator modeling 150+ participants over 3 years with cluster-driven behavioral realism.</div>
-          <div class="project-tags">
-            <span class="project-tag">SQL Server</span>
-            <span class="project-tag">Power BI</span>
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Synthetic Data</span>
-            <span class="project-tag">Nonprofit</span>
-          </div>
+      <div class="findings-grid">
+        <div class="finding">
+          <div class="finding-stat">82%</div>
+          <div class="finding-label">Longer rides by casual users — leisurely pace vs. efficient commute</div>
         </div>
-        <div class="project-arrow">↗</div>
-      </a>
+        <div class="finding">
+          <div class="finding-stat">+3%</div>
+          <div class="finding-label">Distance difference despite 82% longer duration — slower, scenic pace</div>
+        </div>
+        <div class="finding">
+          <div class="finding-stat">1.6×</div>
+          <div class="finding-label">More likely to ride on weekends — recreational vs. transit pattern</div>
+        </div>
+        <div class="finding">
+          <div class="finding-stat">1.6×</div>
+          <div class="finding-label">More round trips by casual riders — leisure destination vs. point-to-point</div>
+        </div>
+        <div class="finding">
+          <div class="finding-stat">47%</div>
+          <div class="finding-label">Of casual rides occur in summer — strong seasonal concentration</div>
+        </div>
+      </div>
 
-      <a href="#" class="project-item fade-in">
-        <div class="project-num">04</div>
-        <div class="project-body">
-          <div class="project-title">Cyclistic Bike-Share Capstone</div>
-          <div class="project-desc">Google Data Analytics Certification capstone — a multi-tool portfolio showcase analyzing 12 months of ride data across Power BI, R, and Python in a single GitHub repository. Features full DAX modeling, Haversine distance calculations, and a five-phase analysis plan.</div>
-          <div class="project-tags">
-            <span class="project-tag">Power BI / DAX</span>
-            <span class="project-tag">R</span>
-            <span class="project-tag">Python</span>
-            <span class="project-tag">GitHub</span>
-            <span class="project-tag">Google Certificate</span>
-          </div>
+      <div class="pf-tools">
+        <span class="pf-tool active">Power BI / DAX ✓</span>
+        <span class="pf-tool">SQL Server + SSIS</span>
+        <span class="pf-tool">DuckDB</span>
+        <span class="pf-tool">R / ggplot2</span>
+        <span class="pf-tool">Python / Polars</span>
+        <span class="pf-tool">Haversine Distance</span>
+        <span class="pf-tool">44 DAX Measures</span>
+        <span class="pf-tool">GitHub</span>
+      </div>
+
+      <div class="pf-actions">
+        <a href="https://github.com/peter-c-smith/Capstone-Project-Cyclistic-Case-Study-1-for-Google-Data-Analytics" target="_blank" rel="noopener" class="btn-primary">View on GitHub ↗</a>
+        <a href="#contact" class="btn-outline">Discuss this project</a>
+      </div>
+    </div>
+
+    <!-- ── Secondary Projects ── -->
+    <div class="portfolio-grid">
+
+      <div class="project-card">
+        <div class="pc-label">02 / Nonprofit Analytics · In Progress</div>
+        <div class="pc-title">Serenity House Analytics System</div>
+        <p class="pc-desc">End-to-end analytics for a nonprofit halfway house — operational and data warehouse databases, Power BI dashboards for bed availability, financial reporting, and fundraising reporting, and a synthetic data generator modeling 150+ participants over 3 years with cluster-driven behavioral realism.</p>
+        <div class="pc-tags" style="margin-bottom: 1.25rem;">
+          <span class="pc-tag">SQL Server</span>
+          <span class="pc-tag">Power BI</span>
+          <span class="pc-tag">Python</span>
+          <span class="pc-tag">Synthetic Data</span>
+          <span class="pc-tag">Nonprofit</span>
         </div>
-        <div class="project-arrow">↗</div>
-      </a>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="https://github.com/peter-c-smith/SerenityHouse-PoC" target="_blank" rel="noopener" class="btn-outline" style="font-size: 13px; padding: 0.6rem 1.25rem;">View on GitHub ↗</a>
+          <a href="#contact" class="btn-outline" style="font-size: 13px; padding: 0.6rem 1.25rem;">Discuss this project</a>
+        </div>
+      </div>
 
     </div>
   </div>
-</section>
+</div>
 
+<!-- ════════════════════════════ EXPERIENCE ════════════════════════════ -->
+<div id="experience">
+  <div class="inner">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Two decades of<br><em>enterprise BI.</em></h2>
+    <p class="section-intro">A career built across financial services, scientific research, healthcare, and manufacturing — always at the intersection of data and decisions.</p>
+
+    <!-- Asadris -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Asadris / Symphonic Software</div>
+        <div class="exp-dates">Jan 2020 – Present</div>
+        <span class="exp-badge founder">Founder</span>
+      </div>
+      <div>
+        <div class="exp-role">Founder &amp; Full-Stack BI Developer</div>
+        <p class="exp-desc">Architected and deployed multiple Azure-hosted SaaS applications, building the complete data layer from SQL Server and SSIS through Power BI and SSRS. Managed the full SDLC independently using Azure DevOps, from on-premise development through staged Azure promotion. Stress-tested systems simulating terabyte-scale databases to ensure millisecond response targets.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL Server 2022</span>
+          <span class="exp-tag">SSIS</span>
+          <span class="exp-tag">Azure Data Factory</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">SSRS</span>
+          <span class="exp-tag">Crystal Reports</span>
+          <span class="exp-tag">Azure DevOps</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wisconsin -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Wisconsin Physician's Providers</div>
+        <div class="exp-dates">June – Oct 2019</div>
+        <span class="exp-badge">Contract</span>
+      </div>
+      <div>
+        <div class="exp-role">Data Analyst — Information Technology</div>
+        <p class="exp-desc">Designed and deployed stored procedures and database objects across multiple SQL Server instances to streamline healthcare claim processing and enterprise-wide reporting. Administered SSRS and Power BI servers; collaborated with distributed teams including government entities. Held Interim National Security Clearance.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL Server</span>
+          <span class="exp-tag">SSRS</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">Healthcare</span>
+          <span class="exp-tag">Security Clearance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Epiq -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Epiq Systems / Modis</div>
+        <div class="exp-dates">Sept – Oct 2020</div>
+        <span class="exp-badge">Contract</span>
+      </div>
+      <div>
+        <div class="exp-role">Data Analyst — Information Technology</div>
+        <p class="exp-desc">Analyzed bankruptcy and legal client data using SQL Server, SSIS, and Microsoft Access. Migrated legacy FoxPro data and queries to SQL Server, improving data integrity and query performance across legal services workflows.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL Server</span>
+          <span class="exp-tag">SSIS</span>
+          <span class="exp-tag">Access</span>
+          <span class="exp-tag">FoxPro Migration</span>
+          <span class="exp-tag">Legal Data</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eurofins -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Eurofins Scientific</div>
+        <div class="exp-dates">Feb 2014 – Oct 2015</div>
+        <span class="exp-badge">Full-Time</span>
+      </div>
+      <div>
+        <div class="exp-role">Database Applications Developer</div>
+        <p class="exp-desc">Built a new enterprise reporting architecture — replacing ad-hoc Excel reporting with SSRS and Tableau backed by a BI-optimized SQL Server database, adopted company-wide. Designed SSIS processes to consolidate data from multiple companies and CRM systems into a unified data mart. Reduced capital expenditure by strategically routing executive reporting to Tableau and operational reporting to SSRS.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL Server</span>
+          <span class="exp-tag">SSRS</span>
+          <span class="exp-tag">Tableau</span>
+          <span class="exp-tag">SSIS</span>
+          <span class="exp-tag">Data Mart</span>
+          <span class="exp-tag">CRM Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bridgestone -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Bridgestone / Firestone</div>
+        <div class="exp-dates">Mar – Dec 2012</div>
+        <span class="exp-badge">Full-Time</span>
+      </div>
+      <div>
+        <div class="exp-role">Systems Analyst &amp; DBA</div>
+        <p class="exp-desc">Served as DBA for 13 SQL Server instances across multiple locations — designed backup strategies and performed SQL Server 2000/2005/2008 → 2012 migrations. Managed hundreds of ETL packages moving data between Ohio, Tennessee, and Tokyo. Built compliance reporting for radioactive equipment monitoring using SQL Server Agent. Mentored the team through Agile SDLC adoption.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL Server</span>
+          <span class="exp-tag">SSIS / DTS</span>
+          <span class="exp-tag">SSRS</span>
+          <span class="exp-tag">Migrations</span>
+          <span class="exp-tag">Multi-Site ETL</span>
+          <span class="exp-tag">Compliance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wells Fargo -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Wells Fargo Home Mortgage</div>
+        <div class="exp-dates">June 2006 – Sept 2011</div>
+        <span class="exp-badge">Full-Time</span>
+      </div>
+      <div>
+        <div class="exp-role">Business Systems Consultant / Lead BI Analyst</div>
+        <p class="exp-desc">Developed and maintained KPI architecture for legal and regulatory reporting — Welcome Letters, Fair Debt Letters, Wire Transfers — directly tied to compliance obligations. Co-led the full rebuild of the Servicing Acquisitions system following Wells Fargo's acquisition of Washington Mutual's loan portfolio. Contributed to a terabyte-scale data mart for the Servicing Acquisitions and S.A.F.E. divisions. Received two Team Excellence Awards, a Service Nomination Award, and an Employee Appreciation Award. Delivered formal training for colleagues in T-SQL, SQL Server, Business Objects, and Crystal Reports.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL Server</span>
+          <span class="exp-tag">SSIS / DTS</span>
+          <span class="exp-tag">Business Objects</span>
+          <span class="exp-tag">C#</span>
+          <span class="exp-tag">Compliance BI</span>
+          <span class="exp-tag">Terabyte Data Mart</span>
+          <span class="exp-tag">HAMP / WaMu</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════ CONTACT ════════════════════════════ -->
 <section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Let's work<br><em>together.</em></h2>
   <div class="contact-grid">
-    <div class="contact-left">
-      <div class="section-label fade-in">Contact</div>
-      <h2 class="section-title fade-in">Let's work<br>together.</h2>
-      <p class="contact-tagline fade-in">Open to freelance, contract, and full-time BI roles. Especially interested in data-driven organizations in healthcare, finance, and the nonprofit sector.</p>
-      <a href="mailto:peterkodez@gmail.com" class="contact-link-row fade-in">
+    <div>
+      <p class="contact-tagline">Open to freelance, contract, and full-time BI roles. Especially interested in data-driven organizations in healthcare, finance, and the nonprofit sector.</p>
+      <a href="mailto:peter@peterkodez.com" class="contact-link-row">
         <span class="contact-link-label">Email</span>
-        <span>peterkodez@gmail.com</span>
+        peter@peterkodez.com
       </a>
-      <a href="tel:8129209948" class="contact-link-row fade-in">
-        <span class="contact-link-label">Phone</span>
-        <span>812-920-9948</span>
-      </a>
-      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link-row fade-in">
-        <span class="contact-link-label">LinkedIn</span>
-        <span>linkedin.com/in/yourprofile</span>
-      </a>
-      <a href="https://github.com/yourusername" target="_blank" class="contact-link-row fade-in">
+      <a href="https://github.com/peter-c-smith" target="_blank" rel="noopener" class="contact-link-row">
         <span class="contact-link-label">GitHub</span>
-        <span>github.com/yourusername</span>
+        github.com/peter-c-smith
+      </a>
+      <a href="https://www.linkedin.com/in/peter-smith-34851879/" target="_blank" rel="noopener" class="contact-link-row">
+        <span class="contact-link-label">LinkedIn</span>
+        linkedin.com/in/peter-smith-34851879
       </a>
     </div>
-    <div class="fade-in">
-      <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div class="form-group">
-          <label class="form-label">Name</label>
-          <input type="text" class="form-input" placeholder="Your name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email</label>
-          <input type="email" class="form-input" placeholder="your@email.com">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Message</label>
-          <textarea class="form-input" placeholder="Tell me about your project..."></textarea>
-        </div>
-        <button type="submit" class="form-submit">Send message →</button>
-      </form>
+    <div>
+      <p style="font-size: 1.05rem; color: var(--text-soft); font-weight: 300; margin-bottom: 2rem; line-height: 1.8;">The fastest way to reach me is by email. Tell me about your project — what you're working with, what's broken or missing, and what a good outcome looks like.</p>
+      <a href="mailto:peter@peterkodez.com?subject=Project Inquiry" class="btn-primary" style="display: inline-block;">Email me directly →</a>
     </div>
   </div>
 </section>
 
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
 <footer>
   <span class="footer-copy">© 2026 Peter Smith · Jeffersonville, Indiana</span>
-  <span class="footer-note">SQL Server · Power BI · Azure · SSIS · T-SQL</span>
+  <div class="footer-tools">
+    <span class="footer-tool">SQL Server</span>
+    <span class="footer-tool">Power BI</span>
+    <span class="footer-tool">Azure</span>
+    <span class="footer-tool">SSIS</span>
+    <span class="footer-tool">T-SQL</span>
+  </div>
 </footer>
 
 <script>
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
+// Nav scroll border
+const nav = document.getElementById('site-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Active nav link on scroll
+const sectionIds = ['about','skills','experience','portfolio','contact'];
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navAnchors.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
   });
+}, { rootMargin: '-35% 0px -60% 0px' });
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    btn.textContent = 'Sent ✓';
-    btn.style.opacity = '0.7';
-    setTimeout(() => {
-      btn.textContent = 'Send message →';
-      btn.style.opacity = '';
-      e.target.reset();
-    }, 3000);
-  }
+sectionIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) io.observe(el);
+});
 </script>
+
 </body>
 </html>
+                                                                                                                                                                                                                                                               
